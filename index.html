@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Little Question, Just For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A little digital love letter.">
+<meta name="theme-color" content="#fbe3e6">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div id="hearts" aria-hidden="true"></div>
+
+<button id="music" class="music" type="button" aria-label="Turn music on" aria-pressed="false">♪</button>
+
+<main id="ask" class="stage">
+  <article class="letter">
+    <h1 class="script reveal" style="--d:.3s">Hey Velda ❤️</h1>
+    <p class="reveal" style="--d:1.4s">I have been wanting to ask you something special, and I thought I would do it in a way that is a little different.</p>
+    <p class="reveal" style="--d:3s">Every time I think about you, I find another reason to smile. I love the energy you have, and I would really like to see where this beautiful connection could take us.</p>
+    <p class="reveal" style="--d:3s">The little time we spent together made me to start falling for you, ndza tshemba utani khoma.</p>
+    <h2 class="script question reveal" style="--d:5s">Will you be my girlfriend?</h2>
+    <div class="buttons reveal" style="--d:6.2s" id="buttons">
+      <button id="yes" class="btn yes" type="button">YES ❤️</button>
+      <button id="no" class="btn no" type="button">NO 🙈</button>
+    </div>
+    <p id="nudge" class="nudge" role="status" aria-live="polite"></p>
+  </article>
+</main>
+
+<section id="success" class="success" aria-live="polite" aria-hidden="true" hidden>
+  <div class="success-inner">
+    <h2 class="script big">YOU JUST MADE ME THE HAPPIEST PERSON! ❤️</h2>
+    <p>I can't wait to create beautiful memories with you. Here's to something special, beautiful.</p>
+    <p class="choose">I choose you. Today, tomorrow, and hopefully every day after.</p>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<footer>Made with ❤️, just for you. From Vukona</footer>
+
+<!-- Honeypot is checked server-side; real visitors never see it -->
+<script src="script.js"></script>
+</body>
+</html>
