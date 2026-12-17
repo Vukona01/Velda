@@ -3,10 +3,12 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const reply = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
-
   const { RESEND_API_KEY, NOTIFY_TO_EMAIL = "kona.shiv@icloud.com", NOTIFY_FROM_EMAIL = "onboarding@resend.dev",
           SITE_NAME, TIMEZONE = "Africa/Johannesburg", ALLOWED_ORIGIN } = process.env;
+
+  // Open /api/notify in a browser to check the function is live and configured (reveals no secrets)
+  if (event.httpMethod === "GET") return reply(200, { ok: true, function: "running", apiKeySet: Boolean(RESEND_API_KEY), sendingTo: NOTIFY_TO_EMAIL ? "set" : "missing" });
+  if (event.httpMethod !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
 
   // Optional: only accept requests coming from your own site
   const origin = event.headers.origin || event.headers.Origin;
