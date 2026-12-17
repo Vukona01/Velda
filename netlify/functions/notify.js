@@ -5,7 +5,7 @@ const reply = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "a
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
 
-  const { RESEND_API_KEY, NOTIFY_TO_EMAIL, NOTIFY_FROM_EMAIL = "onboarding@resend.dev",
+  const { RESEND_API_KEY, NOTIFY_TO_EMAIL = "kona.shiv@icloud.com", NOTIFY_FROM_EMAIL = "onboarding@resend.dev",
           SITE_NAME, TIMEZONE = "Africa/Johannesburg", ALLOWED_ORIGIN } = process.env;
 
   // Optional: only accept requests coming from your own site
